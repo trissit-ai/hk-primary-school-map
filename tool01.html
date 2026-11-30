@@ -689,6 +689,22 @@ h1{font-size:16px;margin:0 0 4px;font-weight:600}
 .grpnote{font-size:10.5px;color:#9aa3b0;line-height:1.5;margin-top:5px}
 input[type=search],select{width:100%;font-size:13px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-family:inherit}
 input[type=search]:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.combo-wrap{position:relative}
+input[type=search]#q{padding-right:52px}
+/* ▾ 放在原生清除 × 的左边，避免被浏览器自带的清除按钮盖住 */
+.combo-toggle{position:absolute;right:24px;top:3px;width:26px;height:26px;border:none;background:transparent;
+  color:var(--sub);cursor:pointer;border-radius:6px;line-height:1;display:grid;place-items:center;font-size:13px}
+.combo-toggle:hover,.combo-toggle[aria-expanded="true"]{background:var(--accent-soft);color:var(--accent)}
+.combo-list{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:900;display:none;max-height:260px;
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;
+  border:1px solid var(--line);border-radius:9px;box-shadow:0 14px 36px rgba(15,23,42,.18);padding:4px}
+.combo-list.open{display:block}
+.combo-list .citem{padding:7px 9px;border-radius:7px;cursor:pointer;line-height:1.35}
+.combo-list .citem:hover,.combo-list .citem.on{background:var(--accent-soft)}
+.combo-list .cn{font-size:12.5px;font-weight:600;color:var(--ink);word-break:break-all}
+.combo-list .cs{font-size:10.5px;color:var(--sub);margin-top:2px}
+.combo-list .cempty{padding:10px;font-size:11.5px;color:var(--sub);line-height:1.6}
+.combo-list .ctip{padding:6px 9px;font-size:10.5px;color:var(--sub);border-top:1px solid var(--line);margin-top:3px}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--sub);cursor:pointer;user-select:none;line-height:1.3}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -770,7 +786,8 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent-soft);borde
   #app{position:relative}
   #panel{position:absolute;z-index:900;left:0;top:0;bottom:0;width:85%;max-width:320px;transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 24px rgba(20,30,45,.18)}
   #panel.open{transform:none}
-  #toggle{display:block;position:absolute;z-index:901;top:10px;left:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--ink);box-shadow:0 2px 8px rgba(20,30,45,.12);cursor:pointer}
+  /* 放右上角并抬高层级：左上角是 Leaflet 缩放控件，原来会被它盖住点不到 */
+  #toggle{display:block;position:absolute;z-index:1200;top:10px;right:10px;left:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--ink);box-shadow:0 2px 8px rgba(20,30,45,.12);cursor:pointer}
   .legend{bottom:10px;right:8px;font-size:10px;padding:7px 9px}
 }
 </style>
@@ -790,7 +807,14 @@ input[type=search]:focus,select:focus{outline:2px solid var(--accent-soft);borde
 
     <div class="grp">
       <label>搜索校名／地址</label>
-      <input type="search" id="q" placeholder="例如：吕明才、天水围、喇沙">
+      <div class="combo-wrap" id="qWrap">
+        <input type="search" id="q" autocomplete="off" spellcheck="false" role="combobox"
+          aria-autocomplete="list" aria-expanded="false" aria-controls="qList"
+          placeholder="打字搜校名／地址／地区，或点 ▾ 从清单选">
+        <button type="button" class="combo-toggle" id="qToggle" aria-label="展开候选清单" aria-expanded="false">▾</button>
+        <div class="combo-list" id="qList" role="listbox" aria-label="学校候选清单"></div>
+      </div>
+      <div class="grpnote">打一个字就列出相关学校；点选后地图会定位并打开该校资料。</div>
     </div>
 
     <div class="grp">
@@ -1057,8 +1081,108 @@ function fillSel(id, vals, allLabel){
     ww.appendChild(d);
   });
 
-  var qT;
-  document.getElementById('q').oninput = function(){ F.q = this.value.trim(); clearTimeout(qT); qT = setTimeout(apply, 180); };
+  /* ---------- 搜索候选：打一个字出所有相关学校 ---------- */
+  var T2S = {"恆":"恒","聲":"声","進":"进","儷":"俪","倫":"伦","陸":"陆","紹":"绍","紀":"纪","籬":"篱","質":"质","區":"区","邁":"迈","場":"场","裏":"里","鏐":"镠","張":"张","廣":"广","紗":"纱","輪":"轮","峯":"峰","蘇":"苏","樹":"树","許":"许","貞":"贞","頤":"颐","餘":"余","總":"总","閩":"闽","蓮":"莲","島":"岛","雲":"云","齊":"齐","壩":"坝","來":"来","屬":"属","盧":"卢","線":"线","樂":"乐","啓":"启","彌":"弥","潔":"洁","覺":"觉","積":"积","豐":"丰","賢":"贤","薈":"荟","離":"离","馬":"马","國":"国","鳴":"鸣","衆":"众","傳":"传","門":"门","無":"无","駿":"骏","聯":"联","韋":"韦","舊":"旧","臺":"台","勵":"励","奧":"奥","獅":"狮","暉":"晖","電":"电","劉":"刘","湧":"涌","寶":"宝","蘭":"兰","媽":"妈","實":"实","壟":"垄","辦":"办","麗":"丽","兩":"两","領":"领","發":"发","會":"会","風":"风","紅":"红","雙":"双","潤":"润","雋":"隽","僑":"侨","鶴":"鹤","羣":"群","連":"连","獻":"献","車":"车","繼":"继","誼":"谊","鑾":"銮","協":"协","體":"体","貝":"贝","賞":"赏","遊":"游","鮮":"鲜","棟":"栋","剛":"刚","趙":"赵","館":"馆","鍾":"钟","標":"标","碼":"码","強":"强","鐸":"铎","靈":"灵","廈":"厦","濤":"涛","師":"师","復":"复","錢":"钱","優":"优","賜":"赐","輝":"辉","養":"养","庫":"库","華":"华","鄒":"邹","長":"长","鄭":"郑","觀":"观","榮":"荣","橋":"桥","賓":"宾","鑽":"钻","鄉":"乡","徑":"径","寧":"宁","綺":"绮","屆":"届","聾":"聋","韞":"韫","當":"当","硤":"硖","時":"时","娛":"娱","藝":"艺","錦":"锦","鯉":"鲤","書":"书","興":"兴","漁":"渔","話":"话","繩":"绳","類":"类","劍":"剑","嗇":"啬","貴":"贵","慶":"庆","孫":"孙","匯":"汇","聰":"聪","暢":"畅","邊":"边","託":"托","間":"间","歷":"历","銘":"铭","瑪":"玛","莊":"庄","鑼":"锣","譽":"誉","銅":"铜","糧":"粮","堅":"坚","開":"开","鳳":"凤","燦":"灿","灣":"湾","則":"则","瓊":"琼","滿":"满","圓":"圆","後":"后","瑤":"瑶","禮":"礼","嶺":"岭","兒":"儿","齡":"龄","親":"亲","濟":"济","軒":"轩","澤":"泽","環":"环","賽":"赛","堯":"尧","衛":"卫","鋼":"钢","頭":"头","軍":"军","順":"顺","際":"际","於":"于","岡":"冈","鴨":"鸭","龍":"龙","創":"创","園":"园","銀":"银","圍":"围","鹹":"咸","馮":"冯","純":"纯","聖":"圣","淺":"浅","窩":"窝","楊":"杨","漢":"汉","贊":"赞","將":"将","瀝":"沥","橫":"横","點":"点","階":"阶","傑":"杰","藍":"蓝","鰂":"鲗","習":"习","陳":"陈","櫻":"樱","綠":"绿","黃":"黄","愛":"爱","顯":"显","飛":"飞","滬":"沪","維":"维","東":"东","祿":"禄","貢":"贡","羅":"罗","陽":"阳","層":"层","農":"农","務":"务","嶼":"屿","欽":"钦","號":"号","壽":"寿","節":"节","礦":"矿","達":"达","掃":"扫","崗":"岗","頓":"顿","學":"学","爾":"尔","蕭":"萧","盤":"盘","準":"准","員":"员","詩":"诗","溫":"温","營":"营","魚":"鱼","夢":"梦","態":"态","濱":"滨","頌":"颂","處":"处","偉":"伟","鮑":"鲍","繡":"绣","吳":"吴","備":"备","樓":"楼","憲":"宪","頂":"顶","壇":"坛","侖":"仑","醫":"医","義":"义","廟":"庙","內":"内","欖":"榄","運":"运","齋":"斋","呂":"吕","亞":"亚","譚":"谭","約":"约","貿":"贸","諾":"诺","鄧":"邓","蔭":"荫","葉":"叶","臨":"临","業":"业","導":"导","婦":"妇","髮":"发","校":"校","小":"小","驗":"验","利":"利","韻":"韵","穎":"颖","儀":"仪","琳":"琳","珊":"珊","玲":"玲","婷":"婷","財":"财","團":"团","護":"护","這":"这","裡":"里","為":"为","與":"与","們":"们","對":"对","關":"关","萬":"万","歲":"岁","鐵":"铁","路":"路","白":"白"};
+  var QPOOL = SCHOOLS.map(function(x,i){
+    return { i:i, n:x.n, d:x.d, t:x.t, a:x.a, lat:x.lat, lon:x.lon,
+             hay:normKey(x.n+' '+x.e+' '+x.a+' '+x.d+' '+x.t) };
+  });
+  function normKey(v){
+    return String(v||'').toLowerCase()
+      .replace(/[\u3400-\u9fff]/g,function(c){ return T2S[c]||c; })
+      .replace(/[\u3000·,，.。()（）\-—/\\'"']/g,' ');
+  }
+  /* 供全局 match() 共用同一套简繁／标点归一，保证候选清单与地图点位一致 */
+  window.normKey = normKey;
+  function scoreOne(o,terms){
+    var n=normKey(o.n), sc=0;
+    for(var i=0;i<terms.length;i++){
+      var t=terms[i]; if(!t) continue;
+      if(n.indexOf(t)===0) sc+=6;
+      else if(n.indexOf(t)>0) sc+=4;
+      else if(o.hay.indexOf(t)>=0) sc+=2;
+      else return -1;
+    }
+    return sc;
+  }
+  function findCandidates(q,limit){
+    var terms=normKey(q).trim().split(/\s+/).filter(Boolean);
+    if(!terms.length) return [];
+    var out=[];
+    for(var i=0;i<QPOOL.length;i++){
+      var sc=scoreOne(QPOOL[i],terms);
+      if(sc>=0) out.push({o:QPOOL[i],sc:sc});
+    }
+    out.sort(function(a,b){ return b.sc-a.sc || a.o.n.localeCompare(b.o.n,'zh-CN'); });
+    return out.slice(0,limit||30).map(function(x){return x.o;});
+  }
+  var qEl=document.getElementById('q'), qList=document.getElementById('qList'), qTg=document.getElementById('qToggle');
+  var qIdx=-1, qItems=[], qT;
+  function renderQList(force){
+    var q=qEl.value.trim();
+    if(!q && !force){ closeQList(); return; }
+    qItems = q ? findCandidates(q,30) : QPOOL.slice(0,30);
+    if(!qItems.length){
+      qList.innerHTML='<div class="cempty">找不到含「'+esc(q)+'」的学校。<br>共 694 所，试试校名中的一个字、地区或地址。</div>';
+    } else {
+      qList.innerHTML=qItems.map(function(o,i){
+        return '<div class="citem'+(i===qIdx?' on':'')+'" data-i="'+i+'" role="option" aria-selected="'+(i===qIdx?'true':'false')+'">'
+          +'<div class="cn">'+esc(o.n)+'</div><div class="cs">'+esc(o.d)+' · '+esc(o.t)+'</div></div>';
+      }).join('') + (qItems.length>=30 ? '<div class="ctip">'+(q?'只显示前 30 所，继续输入可缩小范围':'共 '+QPOOL.length+' 所，输入校名／地区／地址筛选')+'</div>' : '');
+    }
+    qList.classList.add('open'); qTg.setAttribute('aria-expanded','true'); qEl.setAttribute('aria-expanded','true');
+    var on=qIdx>=0?qList.children[qIdx]:null;
+    if(on && on.offsetTop!=null){
+      var t=on.offsetTop, b=t+on.offsetHeight;
+      if(t<qList.scrollTop) qList.scrollTop=t;
+      else if(b>qList.scrollTop+qList.clientHeight) qList.scrollTop=b-qList.clientHeight;
+    }
+  }
+  function closeQList(){
+    qList.classList.remove('open'); qTg.setAttribute('aria-expanded','false');
+    qEl.setAttribute('aria-expanded','false'); qIdx=-1;
+  }
+  function chooseQ(i){
+    var o=qItems[i]; if(!o) return;
+    closeQList();
+    /* 旧的网路／地区／类别筛选可能正好隐藏该校：先走「重置全部」，再锁定所选学校 */
+    document.getElementById('cReset').click();
+    qEl.value=o.n; F.q=o.n; apply();
+    if(F.view!=='map') setView('map');
+    map.flyTo([o.lat,o.lon],16,{duration:.6});
+    setTimeout(function(){
+      schLayer.eachLayer(function(mk){
+        var ll=mk.getLatLng();
+        if(Math.abs(ll.lat-o.lat)<1e-6 && Math.abs(ll.lng-o.lon)<1e-6) mk.openPopup();
+      });
+    },650);
+  }
+  qEl.addEventListener('input',function(){
+    F.q=this.value.trim(); qIdx=-1;
+    clearTimeout(qT); qT=setTimeout(function(){ apply(); renderQList(); },120);
+  });
+  qEl.addEventListener('focus',function(){ renderQList(false); });
+  qEl.addEventListener('blur',function(){
+    setTimeout(function(){
+      if(document.activeElement===qEl || document.activeElement===qTg || qList.contains(document.activeElement)) return;
+      closeQList();
+    },180);
+  });
+  qEl.addEventListener('keydown',function(e){
+    if(!qList.classList.contains('open')) return;
+    if(e.key==='ArrowDown'){ e.preventDefault(); qIdx=Math.min(qIdx+1,qItems.length-1); renderQList(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); qIdx=Math.max(qIdx-1,0); renderQList(); }
+    else if(e.key==='Enter'){ e.preventDefault(); chooseQ(qIdx<0?0:qIdx); }
+    else if(e.key==='Escape'){ closeQList(); }
+  });
+  qList.addEventListener('mousedown',function(e){
+    var it=e.target.closest?e.target.closest('.citem'):null;
+    if(!it) return;
+    e.preventDefault(); chooseQ(+it.getAttribute('data-i'));
+  });
+  qTg.addEventListener('click',function(){
+    if(qList.classList.contains('open')) closeQList(); else renderQList(true);
+  });
   document.getElementById('net').onchange = function(){ F.net = this.value; apply(); };
   document.getElementById('dist').onchange = function(){ F.dist = this.value; apply(); };
   document.getElementById('hops').onchange = function(){ F.hops = this.value; apply(); };
@@ -1097,8 +1221,10 @@ function match(s){
   if (F.win === 'year' && s.iv !== '全年收表') return false;
   if (F.win === 'none' && s.iv) return false;
   if (F.q) {
-    var q = F.q.toLowerCase();
-    if ((s.n + ' ' + s.a + ' ' + s.e + ' ' + s.d).toLowerCase().indexOf(q) < 0) return false;
+    var nk = window.normKey || function(v){ return String(v||'').toLowerCase(); };
+    var terms = nk(F.q).trim().split(/\s+/).filter(Boolean);
+    var hay = nk(s.n + ' ' + s.e + ' ' + s.a + ' ' + s.d + ' ' + s.t);
+    for (var qi = 0; qi < terms.length; qi++) if (hay.indexOf(terms[qi]) < 0) return false;
   }
   return true;
 }
