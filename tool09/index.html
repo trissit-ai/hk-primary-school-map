@@ -276,8 +276,8 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
           <span class="hoverlabel"><span>View — <em>日月潭</em></span></span>
         </div>
         <div class="bd">
-          <div class="no">课文 01 &nbsp;·&nbsp; 写景 &nbsp;·&nbsp; 听妈妈的话曲风</div>
-          <h3>课文唱唱 - 01_日月潭</h3>
+          <div class="no">课文 01 &nbsp;·&nbsp; 写景 &nbsp;·&nbsp; 出处待核</div>
+          <h3>日月潭</h3>
           <span class="go">打开课文 01 ↗</span>
         </div>
       </a>
@@ -298,7 +298,8 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
       2. 全部歌曲一律用<b>广东话 / 粤语</b>演唱；古诗用《青花瓷》曲风、文言文用《菊花台》曲风、现代文用《孤勇者》曲风，均叠加粤语咬字。纯正程度需试听验收，不承诺逐字唱出。<br>
       3. 课文文字版权归原权利人所有，这里只作课堂识读辅助，不替代课本。音乐由本机 YuE2 生成，模型权重 CC BY-NC 4.0 非商用，本站免费不商业化。<br>
       4. 字幕时间轴用<b>本机离线</b>语音识别做词级对齐，音频没有上传到任何服务；发现某句差一点可在页面里逐句打点修正。<br>
-      5. 本站不评价任何学校、校网或地区的好坏，这个工具也不是择校建议。
+      5. 本站不评价任何学校、校网或地区的好坏，这个工具也不是择校建议。<br>
+      6. 卡片标「出处待核」的课文是参考清单篇目，尚未逐篇核到课本册次与课号；核到后才补，不凭印象填写。
     </div>
   </div>
 </section>
@@ -342,7 +343,12 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
     ["美丽的彩虹","现代文"],["春天来了","现代文"],["可爱的动物","现代文"],["台风来了","现代文"]];
   var POEM=[["山行","古诗"],["赠刘景文","古诗"],["夜书所见","古诗"],["望天门山","古诗"],["饮湖上初晴后雨","古诗"],["望洞庭","古诗"]];
   var CLASSIC=[["守株待兔","文言文"],["刻舟求剑","文言文"]];
-  var STYLE={"现代文":"孤勇者曲风","古诗":"青花瓷曲风","文言文":"菊花台曲风"};
+  /* 课文出处：Tris 2026-12-01 给《小三中文課文清單.md》，但该清单与线上
+     这 21 篇只有《守株待兔》能对上（且是二上、非三年级）。按「不编数据」
+     硬规则，其余统一「出处待核」；出处按来源文件原字形保留。
+     补齐对照表后只改 SOURCE 这个字典即可。 */
+  var SOURCE={"20":"啟思 二上 第 6 課"};
+  function sourceOf(no){ return SOURCE[no] || "出处待核"; }
   function fill(el,arr,start){
     if(!el) return;
     var html="";
@@ -352,8 +358,8 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
         +'<div class="thumb gen"><span class="gl">'+name.charAt(0)+'</span>'
         +'<span class="halftone"></span><span class="vtag">规划中 · 待课文全文</span>'
         +'<span class="hoverlabel"><span>View — <em>'+name+'</em></span></span></div>'
-        +'<div class="bd"><div class="no">课文 '+no+' &nbsp;·&nbsp; '+cat+' &nbsp;·&nbsp; '+STYLE[cat]+'</div>'
-        +'<h3>课文唱唱 - '+no+'_'+name+'</h3><span class="go">打开课文 '+no+' ↗</span></div></a>';
+        +'<div class="bd"><div class="no">课文 '+no+' &nbsp;·&nbsp; '+cat+' &nbsp;·&nbsp; '+sourceOf(no)+'</div>'
+        +'<h3>'+name+'</h3><span class="go">打开课文 '+no+' ↗</span></div></a>';
     });
     el.innerHTML=html;
   }
@@ -421,5 +427,6 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
 })();
 </script>
 <script async src="https://jsd.dusays.com/npm/penndu@17.0.0/bsz.js"></script>
+<script src="../site-ui.js" data-hkui="1"></script>
 </body>
 </html>
