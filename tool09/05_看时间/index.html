@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>课文双轨 05 · 看时间｜香港择校工具超市</title>
-<meta name="description" content="《看时间》课文双轨：规划中，待权威课文全文与曲风确认后生成粤语演唱版本。">
+<meta name="description" content="《看时间》课文双轨：规划中，待权威课文全文与曲风确认后制作「粤语朗读 + 普通话演唱」双轨版本。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -87,8 +87,7 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
   <div class="eyebrow">LESSON 05 &nbsp;·&nbsp; 现代文 &nbsp;·&nbsp; 孤勇者曲风</div>
   <h1><span>看时间</span></h1>
   <p class="sub">《看时间》属于香港三年级上册常见课文（参考清单）。目录位置已建好，
-    歌曲与字幕还没生成——必须先拿到权威课文全文、再由你确认曲风，才会进 ComfyUI 生成，
-    而且所有歌曲一律用<b>广东话 / 粤语</b>演唱。</p>
+    朗读音与歌曲都还没生成——必须先拿到权威课文全文、再由你确认曲风，才会开工。成品是双轨：<b>粤语朗读</b>读课文原文，<b>普通话演唱</b>把同一份原文唱成歌。</p>
   <span class="badge">当前状态 · 待权威课文全文</span>
 </section>
 
@@ -96,10 +95,11 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
   <div class="grp">这一课要走的步骤</div>
   <ol class="steps">
     <li class="now"><b>拿到权威课文全文</b>　助手网搜并标注来源、交叉验证后逐篇给你确认（香港教材繁体、无拼音），确认后才往下走。</li>
-    <li><b>确认曲风：孤勇者曲风</b>　已按分组指定（古诗《青花瓷》/ 文言文《菊花台》/ 现代文《孤勇者》），叠加「粤语演唱」约束。</li>
-    <li><b>ComfyUI 生成粤语歌曲</b>　本机离线生成，显式关掉 abc_planning，max_duration 固定 300；不承诺逐字唱出。</li>
+    <li><b>确认曲风：孤勇者曲风</b>　已按分组指定（古诗《青花瓷》/ 文言文《菊花台》/ 现代文《孤勇者》）。演唱用普通话，歌词一字不改课本原文（繁体）。</li>
+    <li><b>合成粤语朗读</b>　本机「Sinji」粤语女声逐句合成，离线免费；每句时长就是精确时间戳，不靠语音识别去猜。</li>
+    <li><b>ComfyUI 生成普通话歌曲</b>　本机离线生成，显式关掉 abc_planning，max_duration 固定 300；不承诺逐字唱出。</li>
     <li><b>找免费图或生成图</b>　优先 Wikimedia Commons 实拍并逐张署名，需要时才排队生成。</li>
-    <li><b>自检字幕与歌曲时间对准</b>　本机离线 Whisper 词级对齐，不上传音频；行内锚点修局部快慢，数值回归验收。</li>
+    <li><b>自检字幕与歌曲时间对准</b>　朗读按句内字数补逐字，K 歌用本机 Whisper 词级强制对齐；不上传音频，行内锚点修局部快慢，数值回归验收。</li>
     <li><b>自检代码后上传上线</b>　页头 HOME + 面包屑、页尾三要素齐全，SHA 校验通过后发链接。</li>
   </ol>
   <div class="note"><b>为什么不先填词</b><br>
