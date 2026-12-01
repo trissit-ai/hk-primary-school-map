@@ -135,6 +135,7 @@ section.block{padding:70px 0 40px}
   background-image:radial-gradient(circle,#000 1px,transparent 1px);background-size:4px 4px}
 .card .thumb .vtag{position:absolute;left:12px;bottom:12px;font:400 12px/1 var(--font-body);letter-spacing:.08em;
   padding:6px 11px;border-radius:999px;color:var(--c-text);background:hsl(var(--bg)/.78);backdrop-filter:blur(6px)}
+.card.live .thumb .vtag{color:#0b1220;background:linear-gradient(90deg,#89AACC,#4E85BF);font-weight:600}
 .card .hoverlabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   background:hsl(var(--bg)/.66);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s;z-index:2}
 .card:hover .hoverlabel{opacity:1}
@@ -247,7 +248,7 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
     <div class="eyebrow blur-in">COLLECTION '26 &nbsp;·&nbsp; 免费 · 无广告 · 免注册</div>
     <h1 class="name-reveal">课文唱唱</h1>
     <p class="roleline blur-in">把 <span class="role" id="role">课文</span> 唱给你听。</p>
-    <p class="desc blur-in">小学语文课文配上逐字 KTV 字幕和粤语演唱，小朋友边听边认字。全部在浏览器里完成，音频不上传。</p>
+    <p class="desc blur-in">小学语文课文配上逐字字幕：<b>粤语朗读</b>逐句点读，<b>普通话演唱</b>整首跟唱，小朋友边听边认字。全部在浏览器里完成，音频不上传。</p>
     <div class="cta blur-in">
       <a class="btn btn-solid" href="#lessons">看课文目录</a>
       <a class="btn btn-outline" href="#about">关于这个工具</a>
@@ -263,16 +264,16 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
       <div>
         <div class="eb"><i></i>Selected Work</div>
         <h2>Featured <em>lessons</em></h2>
-        <p class="sub">从已上线的《日月潭》到规划中的 20 篇香港三年级常见课文。点开任一课看进度与制作步骤。</p>
+        <p class="sub">从已上线的《日月潭》《我的家》，到规划中的 19 篇香港三年级常见课文。点开任一课看进度与制作步骤。</p>
       </div>
       <a class="viewall" href="#about">View all details ↗</a>
     </div>
 
     <div class="grp">已经上线 <i></i> 01</div>
     <div class="cards">
-      <a class="card" href="01_日月潭/index.html">
+      <a class="card live" href="01_日月潭/index.html">
         <div class="thumb"><img src="01_日月潭/assets/photos/05.jpg" alt="日月潭实景照片" loading="lazy">
-          <span class="halftone"></span><span class="vtag">已上线 · 粤语</span>
+          <span class="halftone"></span><span class="vtag">已上线 · 粤语K歌</span>
           <span class="hoverlabel"><span>View — <em>日月潭</em></span></span>
         </div>
         <div class="bd">
@@ -295,7 +296,7 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
     <div class="note" id="about">
       <b>关于这个工具的几句实话</b><br>
       1. 香港小学没有全港统一教材，各校按教育局《适用书目表》自选；这份是《现代小学语文》《启思小学中国语文》高频选文的<b>参考</b>清单，不是官方精确清单。<br>
-      2. 全部歌曲一律用<b>广东话 / 粤语</b>演唱；古诗用《青花瓷》曲风、文言文用《菊花台》曲风、现代文用《孤勇者》曲风，均叠加粤语咬字。纯正程度需试听验收，不承诺逐字唱出。<br>
+      2. 每篇课文两种听法：<b>粤语朗读</b>用香港粤语逐句读原文，<b>普通话演唱</b>把同一份原文唱成歌。歌词一字不改课本原文；古诗用《青花瓷》曲风、文言文用《菊花台》曲风、现代文用《孤勇者》曲风。朗读音由本机粤语合成，演唱的人声咬字需试听验收，不承诺逐字唱出。<br>
       3. 课文文字版权归原权利人所有，这里只作课堂识读辅助，不替代课本。音乐由本机 YuE2 生成，模型权重 CC BY-NC 4.0 非商用，本站免费不商业化。<br>
       4. 字幕时间轴用<b>本机离线</b>语音识别做词级对齐，音频没有上传到任何服务；发现某句差一点可在页面里逐句打点修正。<br>
       5. 本站不评价任何学校、校网或地区的好坏，这个工具也不是择校建议。<br>
@@ -309,7 +310,7 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
   <div class="wrap"><div class="grid3">
     <div class="cell"><div class="v"><em>21</em></div><div class="lab">首歌规划</div></div>
     <div class="cell"><div class="v"><em>20</em></div><div class="lab">篇课文</div></div>
-    <div class="cell"><div class="v"><em>3</em></div><div class="lab">组曲风 · 全粤语</div></div>
+    <div class="cell"><div class="v"><em>3</em></div><div class="lab">组曲风 · 双轨</div></div>
   </div></div>
 </section>
 
@@ -349,14 +350,19 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
      补齐对照表后只改 SOURCE 这个字典即可。 */
   var SOURCE={"20":"啟思 二上 第 6 課"};
   function sourceOf(no){ return SOURCE[no] || "出处待核"; }
+  /* 上线状态：Tris 2026-12-01 拍板改双轨口径。01《日月潭》是单轨粤语K歌，
+     02《我的家》起为双轨（粤语朗读 + 普通话演唱）。新增上线课时往这里加一行。 */
+  var STATUS={"02":"已上线 · 双轨"};
+  function statusOf(no){ return STATUS[no] || "规划中 · 待课文全文"; }
+  function doneOf(no){ return STATUS.hasOwnProperty(no); }
   function fill(el,arr,start){
     if(!el) return;
     var html="";
     arr.forEach(function(x,i){
       var n=start+i, no=n<10?"0"+n:""+n, name=x[0], cat=x[1];
-      html+='<a class="card" href="'+no+'_'+name+'/index.html">'
+      html+='<a class="card'+(doneOf(no)?" live":"")+'" href="'+no+'_'+name+'/index.html">'
         +'<div class="thumb gen"><span class="gl">'+name.charAt(0)+'</span>'
-        +'<span class="halftone"></span><span class="vtag">规划中 · 待课文全文</span>'
+        +'<span class="halftone"></span><span class="vtag">'+statusOf(no)+'</span>'
         +'<span class="hoverlabel"><span>View — <em>'+name+'</em></span></span></div>'
         +'<div class="bd"><div class="no">课文 '+no+' &nbsp;·&nbsp; '+cat+' &nbsp;·&nbsp; '+sourceOf(no)+'</div>'
         +'<h3>'+name+'</h3><span class="go">打开课文 '+no+' ↗</span></div></a>';
@@ -368,7 +374,7 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
   fill(document.getElementById("g-classic"),CLASSIC,20);
 
   var track=document.getElementById("marquee");
-  if(track){var unit="把课文唱成歌 · SING THE LESSON · 粤语演唱 · ";track.textContent=unit.repeat(10);}
+  if(track){var unit="把课文唱成歌 · SING THE LESSON · 粤语朗读 · 普通话演唱 · ";track.textContent=unit.repeat(10);}
 
   var loader=document.getElementById("loader");
   if(loader && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
