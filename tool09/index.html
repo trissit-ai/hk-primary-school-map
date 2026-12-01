@@ -121,6 +121,7 @@ section.block{padding:70px 0 40px}
 .grp{margin:34px 0 14px;font:400 13px/1 var(--font-body);text-transform:uppercase;letter-spacing:.22em;color:var(--c-muted);
   display:flex;align-items:center;gap:12px}
 .grp i{width:18px;height:1px;background:var(--c-stroke)}
+.grp .src{font-size:11px;letter-spacing:.04em;text-transform:none;opacity:.7;white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
 .card{position:relative;border:1px solid var(--c-stroke);border-radius:16px;background:var(--c-surface);overflow:hidden;
   transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
@@ -285,13 +286,13 @@ footer .xhs{display:inline-block;background:#ff2442;color:#fff;border-radius:999
       </a>
     </div>
 
-    <div class="grp">一、现代文阅读 <i></i> 12 篇</div>
+    <div class="grp">一、现代文阅读 <span class="src">（教育局課冊）</span> <i></i> 12 篇</div>
     <div class="cards" id="g-modern"></div>
 
-    <div class="grp">二、古诗诵读 <i></i> 6 首</div>
+    <div class="grp">二、古诗诵读 <span class="src">（部編版）</span> <i></i> 6 首</div>
     <div class="cards" id="g-poem"></div>
 
-    <div class="grp">三、文言文启蒙 <i></i> 2 篇</div>
+    <div class="grp">三、文言文启蒙 <span class="src">（部編版）</span> <i></i> 2 篇</div>
     <div class="cards" id="g-classic"></div>
 
     <div class="note" id="about">
